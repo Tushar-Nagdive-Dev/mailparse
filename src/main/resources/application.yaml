@@ -1,0 +1,27 @@
+server:
+  port: 1096
+
+spring:
+  application:
+    name: mail-poc
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerAutoConfiguration
+      - org.springframework.boot.data.jdbc.autoconfigure.DataJdbcRepositoriesAutoConfiguration
+      - org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration
+      - org.springframework.boot.sql.init.autoconfigure.SqlInitializationAutoConfiguration
+
+  ai:
+    openai:
+      api-key: ${OPEN_AI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.1
+    deepseek:
+      api-key: ${DEEPSEEK_AI_API_KEY}
+      chat:
+        options:
+          model: deepseek-v4-pro
+          temperature: 0.1
